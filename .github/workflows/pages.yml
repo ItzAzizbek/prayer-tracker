@@ -1,0 +1,61 @@
+# Builds the app as a plain static site and puts it on GitHub Pages.
+# Runs on every push to main, or by hand from the Actions tab.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Let a running deploy finish before the next one starts.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+      # GitHub Pages only serves files. It cannot run the reminder server,
+      # so its routes and its start-up hook are left out of this build.
+      # The app notices and falls back to reminders while it is open.
+      - name: Leave out the server-only parts
+        run: rm -rf app/api instrumentation.ts
+
+      - name: Build the static site
+        run: npm run build
+        env:
+          STATIC_SITE: "1"
+          # The site lives at <user>.github.io/<repo name>/
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

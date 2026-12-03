@@ -2,6 +2,14 @@
 
 A phone-first web app to keep track of your five daily prayers and the ones you missed.
 
+## Live site
+
+https://itzazizbek.github.io/prayer-tracker/
+
+This is the static version, hosted free on GitHub Pages. It updates by itself a minute or
+two after every push to `main`. It has no server, so reminders there only fire while the
+app is open. See "Where it can run" below for hosts that give you reminders when it is closed.
+
 ## What it does
 
 - Shows today's prayer times for your place.
@@ -48,6 +56,8 @@ npm test
 | `lib/server/` | The server side of reminders: the list of phones, the timer and the sender. |
 | `app/api/push/` | The routes the app calls to sign up, sign off and send a test. |
 | `public/sw.js` | Shows a reminder when one arrives. |
+| `lib/base.ts` | The sub-folder the app is served from, if any. |
+| `.github/workflows/pages.yml` | Builds and publishes the live site. |
 
 ## Reminders when the app is closed
 
@@ -78,6 +88,10 @@ If the keys are missing, the app still works. Reminders then only fire while the
 
 ### Where it can run
 
+- **GitHub Pages or any plain file host:** the app works, but with no server there are no
+  background reminders. The deploy in `.github/workflows/pages.yml` builds it this way: it
+  sets `STATIC_SITE=1`, sets `NEXT_PUBLIC_BASE_PATH` to the repo name, and leaves out
+  `app/api` and `instrumentation.ts`.
 - **A computer that stays on** (your own machine, a VPS, Railway, Fly, Render with a disk):
   works as it is. The list of phones is kept in `data/push-subscriptions.json`.
 - **Hosts that do not keep files or timers, like Vercel:** two things must change.

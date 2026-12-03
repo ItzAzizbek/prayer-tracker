@@ -1,6 +1,11 @@
 // A tiny helper that lets phones show prayer reminders.
 // It does not save pages or change how the app loads.
 
+// The app can live at the top of a site or in a sub-folder. The scope is the
+// folder this file was loaded from, so every path below is built from it.
+const HOME = self.registration.scope;
+const ICON = new URL("icon-180.png", HOME).href;
+
 // A reminder arrives from the server, even when the app is closed.
 self.addEventListener("push", (event) => {
   let data = {};
@@ -10,7 +15,7 @@ self.addEventListener("push", (event) => {
     // Show a plain reminder if the message cannot be read.
   }
   const title = typeof data.title === "string" && data.title ? data.title : "Prayer time";
-  const options = { icon: "/apple-icon" };
+  const options = { icon: ICON };
   if (typeof data.body === "string") options.body = data.body;
   if (typeof data.tag === "string") options.tag = data.tag;
   event.waitUntil(self.registration.showNotification(title, options));
@@ -32,7 +37,7 @@ self.addEventListener("notificationclick", (event) => {
       for (const client of list) {
         if ("focus" in client) return client.focus();
       }
-      return self.clients.openWindow("/");
+      return self.clients.openWindow(HOME);
     }),
   );
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { BASE } from "./base";
 import { clockTime } from "./dates";
 import type { DayTimes } from "./times";
 import { DAILY, PRAYER_NAME } from "./types";
@@ -26,7 +27,7 @@ export async function askForReminders(): Promise<ReminderSupport> {
 }
 
 async function show(title: string, body: string, tag: string): Promise<void> {
-  const options = { body, tag, icon: "/apple-icon" };
+  const options = { body, tag, icon: `${BASE}/icon-180.png` };
   try {
     // Phones only allow reminders that go through the service worker.
     const reg = await navigator.serviceWorker?.getRegistration();
@@ -83,7 +84,7 @@ export function useReminders(on: boolean, times: DayTimes | null, day: string): 
 
 export function registerWorker(): void {
   if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
-  navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).catch(() => {
+  navigator.serviceWorker.register(`${BASE}/sw.js`, { updateViaCache: "none" }).catch(() => {
     // The app works without it. Only phone reminders need it.
   });
 }

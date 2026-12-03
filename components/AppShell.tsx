@@ -56,7 +56,9 @@ const TABS: { href: string; label: string; icon: ReactNode }[] = [
  */
 export default function AppShell({ children }: { children: ReactNode }) {
   const s = useAppState();
-  const pathname = usePathname();
+  // A static site adds a slash to the end of every address ("/missed/").
+  // Drop it, so the tab for the current screen is still found.
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
 
   return (
     <div className="mx-auto min-h-dvh max-w-[480px] pb-[calc(112px+env(safe-area-inset-bottom))]">

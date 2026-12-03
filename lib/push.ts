@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { BASE } from "./base";
 import { reminderSupport } from "./reminders";
 import { getState, setState } from "./store";
 import type { AppState } from "./types";
@@ -48,7 +49,7 @@ function worker(): Promise<ServiceWorkerRegistration | null> {
 }
 
 function post(path: string, body: unknown): Promise<Response> {
-  return fetch(path, {
+  return fetch(`${BASE}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
