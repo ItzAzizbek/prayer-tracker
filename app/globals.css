@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f0e8;
+  --surface: #fbfaf5;
+  --ink: #1b1915;
+  --muted: #6f6a5f;
+  --line: #e0dacb;
+  --accent: #1e6650;
+  --on-accent: #ffffff;
+  --accent-soft: #dcebe2;
+  --warn: #ab4319;
+  --warn-soft: #f5e2d6;
+  --hero: #1b1915;
+  --hero-ink: #f3f0e8;
+  --sun: #ecb23e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11100e;
+    --surface: #1a1917;
+    --ink: #f1eee6;
+    --muted: #a09b90;
+    --line: #2d2b27;
+    --accent: #74d1ac;
+    --on-accent: #0c1f18;
+    --accent-soft: #1c3128;
+    --warn: #f2a07a;
+    --warn-soft: #38231a;
+    --hero: #201f1c;
+    --hero-ink: #f1eee6;
+    --sun: #ecb23e;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-sun: var(--sun);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Text boxes must be 16px or bigger, or iPhones zoom in when you tap them. */
+.field {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  appearance: none;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.field::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+select.field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 40px;
+}
+
+/* Big numbers and big words. Same font as everything else, just heavier and tighter. */
+/*
+ * The floating tab pill.
+ *
+ * The space between a tab button and the pill's edge must be the same on every
+ * side and all the way around the corners. That only happens when the button's
+ * curve and the pill's curve share one centre. So the pill's corner size is not
+ * picked by hand. It is worked out from the button's:
+ *
+ *   pill corner = button corner + gap + line
+ *
+ * Change --tab-h or --tab-gap and the corners stay right by themselves.
+ */
+.tabbar {
+  --tab-h: 56px;
+  --tab-gap: 6px;
+  --tab-line: 1px;
+  display: flex;
+  gap: 4px;
+  padding: var(--tab-gap);
+  border: var(--tab-line) solid color-mix(in srgb, var(--ink) 18%, var(--surface));
+  border-radius: calc(var(--tab-h) / 2 + var(--tab-gap) + var(--tab-line));
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  /* A solid line marks the edge. The shadow only lifts the pill off the page. */
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 12px 28px -8px rgb(0 0 0 / 0.28);
+}
+
+.tabbar > a {
+  height: var(--tab-h);
+  border-radius: calc(var(--tab-h) / 2);
+}
+
+/*
+ * A row with one round control at its right end: a tick circle or a pill button.
+ *
+ * Same rule as the tab pill. The space around the control is the same above it,
+ * below it, to its right, and around both right corners. The row's height and
+ * corner size are worked out from the control, never picked by hand:
+ *
+ *   row height = control height + gap + gap
+ *   row corner = control corner + gap
+ */
+.endrow {
+  --ctl-h: 48px;
+  --ctl-gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: calc(var(--ctl-h) + 2 * var(--ctl-gap));
+  padding: 0 var(--ctl-gap) 0 24px;
+  border-radius: calc(var(--ctl-h) / 2 + var(--ctl-gap));
+  background: var(--surface);
+}
+
+.endrow > .ctl {
+  flex: none;
+  height: var(--ctl-h);
+  border-radius: calc(var(--ctl-h) / 2);
+}
+
+/* A control that is a full circle, like the tick button. */
+.endrow > .ctl-round {
+  width: var(--ctl-h);
+}
+
+.num {
+  font-weight: 650;
+  font-variant-numeric: lining-nums proportional-nums;
+  letter-spacing: -0.035em;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+ * These use "backwards", not "both" or "forwards". An animation that keeps
+ * holding a transform after it ends makes its element the anchor for every
+ * fixed thing inside it. Sheets and pop-up messages would then stick to the
+ * page content and scroll away, instead of staying on the screen.
+ */
+.rise {
+  animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.sheet-up {
+  animation: sheet-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.fade {
+  animation: fade 0.2s ease backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .sheet-up,
+  .fade {
+    animation: none;
+  }
+}
